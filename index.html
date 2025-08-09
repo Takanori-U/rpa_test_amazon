@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>商品入力フォーム（5セット）</title>
+  <style>
+    :root {
+      --bg: #000;
+      --fg: #fff;
+      --line: #fff;
+      --radius: 10px;
+      --gap: 12px;
+      --cell-pad: 10px;
+    }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      margin: 0;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0 0 16px;
+      font-weight: 600;
+    }
+    .note {
+      opacity: .85;
+      margin-bottom: 16px;
+      font-size: .95rem;
+    }
+
+    /* 表ヘッダー＋入力グリッド */
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr 1fr; /* 4列の比率 */
+      gap: var(--gap);
+      align-items: center;
+    }
+    .head {
+      font-size: .9rem;
+      opacity: .9;
+      padding: var(--cell-pad);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      text-align: center;
+      font-weight: 600;
+      background: rgba(255,255,255,0.04);
+    }
+    .cell {
+      display: flex;
+      align-items: center;
+    }
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      outline: none;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    input::placeholder { color: rgba(255,255,255,.45); }
+
+    /* 行の区切り（任意） */
+    .row-sep {
+      grid-column: 1 / -1;
+      height: 0;
+      border-top: 1px dashed rgba(255,255,255,.25);
+      margin: 6px 0;
+    }
+
+    /* スマホは横スクロール可能に */
+    .scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .grid-minwidth {
+      min-width: 720px; /* 小さい画面では横スクロール */
+    }
+
+    /* フォーム下の操作 */
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    button {
+      padding: 10px 16px;
+      background: #111;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: .95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #171717; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>商品情報の入力（5セット）</h1>
+    <p class="note">黒背景・白文字・白枠で、上下左右が揃うグリッド配置です。</p>
+
+    <form>
+      <div class="scroll">
+        <!-- ヘッダー -->
+        <div class="grid grid-minwidth" role="table" aria-label="商品入力">
+          <div class="head" role="columnheader">商品名</div>
+          <div class="head" role="columnheader">値段</div>
+          <div class="head" role="columnheader">発売元</div>
+          <div class="head" role="columnheader">レビュー点数</div>
+
+          <!-- 1行目 -->
+          <div class="cell">
+            <label for="name1" class="visually-hidden">商品名 1</label>
+            <input id="name1" name="products[1][name]" type="text" placeholder="例）ワイヤレスイヤホン" />
+          </div>
+          <div class="cell">
+            <label for="price1" class="visually-hidden">値段 1</label>
+            <input id="price1" name="products[1][price]" type="number" min="0" step="1" inputmode="numeric" placeholder="例）12980" />
+          </div>
+          <div class="cell">
+            <label for="maker1" class="visually-hidden">発売元 1</label>
+            <input id="maker1" name="products[1][maker]" type="text" placeholder="例）ABC株式会社" />
+          </div>
+          <div class="cell">
+            <label for="score1" class="visually-hidden">レビュー点数 1</label>
+            <input id="score1" name="products[1][score]" type="number" min="0" max="5" step="0.1" inputmode="decimal" placeholder="0〜5（0.1刻み）" />
+          </div>
+
+          <div class="row-sep" aria-hidden="true"></div>
+
+          <!-- 2行目 -->
+          <div class="cell">
+            <
